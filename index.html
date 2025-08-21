@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Tools Dashboard</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <!-- SheetJS for Excel preview -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="assets/config.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">AI Tools Dashboard</div>
+    <nav class="nav">
+      <button class="nav-btn" data-section="home">Home</button>
+      <button class="nav-btn" data-section="vectorizer">File Vectorizer</button>
+      <button class="nav-btn" data-section="chatbot">Chatbot</button>
+      <button class="nav-btn" data-section="excel-parser">Excel Parser</button>
+      <button class="nav-btn" data-section="rag-eval">RAG Evaluation</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- Home -->
+    <section id="home" class="section active">
+      <h1>Welcome</h1>
+      <p>Select a tool to get started.</p>
+      <div class="grid">
+        <div class="card">
+          <h2>File Vectorizer</h2>
+          <p>Upload Excel/Word/PDF and send to backend to chunk & vectorize into local ChromaDB.</p>
+          <button class="primary" data-section="vectorizer">Open</button>
+        </div>
+        <div class="card">
+          <h2>Chatbot</h2>
+          <p>Ask questions. Messages will be sent to your FastAPI backend. ChatGPT-like UI.</p>
+          <button class="primary" data-section="chatbot">Open</button>
+        </div>
+        <div class="card">
+          <h2>Excel Parser</h2>
+          <p>Upload an Excel. View detected questions and generate answers per question.</p>
+          <button class="primary" data-section="excel-parser">Open</button>
+        </div>
+        <div class="card">
+          <h2>RAG Evaluation</h2>
+          <p>Upload an Excel for evaluation. Displays returned metrics file inline.</p>
+          <button class="primary" data-section="rag-eval">Open</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- File Vectorizer -->
+    <section id="vectorizer" class="section">
+      <h1>File Vectorizer</h1>
+      <form id="vectorizer-form">
+        <label class="file-label">
+          <input id="vectorizer-files" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv" multiple />
+          <span>Select files</span>
+        </label>
+        <button type="submit" class="primary">Upload & Vectorize</button>
+      </form>
+      <div id="vectorizer-result" class="result"></div>
+    </section>
+
+    <!-- Chatbot -->
+    <section id="chatbot" class="section">
+      <h1>Chatbot</h1>
+      <div id="chat-window" class="chat-window"></div>
+      <div class="chat-input">
+        <textarea id="chat-message" placeholder="Type your message..."></textarea>
+        <button id="send-btn" class="primary">Send</button>
+        <button id="clear-btn" class="secondary">Clear</button>
+      </div>
+    </section>
+
+    <!-- Excel Parser -->
+    <section id="excel-parser" class="section">
+      <h1>Excel Parser</h1>
+      <form id="excel-parser-form">
+        <label class="file-label">
+          <input id="excel-parser-file" type="file" accept=".xls,.xlsx" />
+          <span>Select Excel</span>
+        </label>
+        <button type="submit" class="primary">Upload & Detect Questions</button>
+      </form>
+      <div id="excel-questions" class="qa-list"></div>
+    </section>
+
+    <!-- RAG Eval -->
+    <section id="rag-eval" class="section">
+      <h1>RAG Evaluation</h1>
+      <form id="rag-eval-form">
+        <label class="file-label">
+          <input id="rag-eval-file" type="file" accept=".xls,.xlsx" />
+          <span>Select Excel</span>
+        </label>
+        <button type="submit" class="primary">Upload & Evaluate</button>
+      </form>
+      <div id="rag-download" class="download"></div>
+      <div id="rag-preview" class="table-wrap"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Frontend by You • Works with your existing FastAPI backend</span>
+  </footer>
+</body>
+</html>
